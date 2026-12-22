@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #FBF7F0; font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; color: #1D1712; -webkit-font-smoothing: antialiased; }
+  .page {
+    width: 1080px; height: 1440px; position: relative; overflow: hidden;
+    padding: 56px 56px 44px; display: flex; flex-direction: column;
+    background:
+      radial-gradient(720px 420px at 88% -6%, rgba(232,83,42,.14), transparent 62%),
+      radial-gradient(520px 320px at -8% 104%, rgba(232,83,42,.07), transparent 60%),
+      #FBF7F0;
+  }
+  .kicker { display: flex; align-items: center; gap: 12px; font-size: 22px; letter-spacing: 1px; color: #7A6C5D; font-weight: 600; }
+  .kicker .dot { width: 12px; height: 12px; border-radius: 50%; background: #E8532A; }
+  .kicker .num { color: #E8532A; font-weight: 800; letter-spacing: 2px; }
+  .kicker .sp { flex: 1; height: 1px; background: #E2D6C6; }
+  h1 { margin-top: 14px; font-size: 50px; line-height: 1.2; font-weight: 900; letter-spacing: .5px; }
+  h1 em { font-style: normal; color: #E8532A; }
+
+  .hero { margin-top: 22px; height: 680px; border-radius: 26px; overflow: hidden; position: relative; flex: none; box-shadow: 0 18px 40px -22px rgba(70,30,10,.42); }
+
+  /* prompt card */
+  .prompt-card {
+    margin-top: 24px; background: #fff; border: 1px solid #EADFD0; border-radius: 24px;
+    padding: 24px 30px 26px; box-shadow: 0 12px 28px -22px rgba(80,40,10,.35);
+  }
+  .p-head { display: flex; align-items: center; gap: 12px; font-size: 27px; font-weight: 900; letter-spacing: 1px; margin-bottom: 12px; }
+  .p-head .bar { width: 8px; height: 28px; border-radius: 4px; background: #E8532A; }
+  .p-head small { margin-left: auto; font-size: 18px; font-weight: 600; color: #A2947F; letter-spacing: 1px; }
+  .prompt { font-size: 23px; line-height: 1.8; color: #3B3128; letter-spacing: .1px; text-align: justify; }
+  .prompt span { color: #D9481F; font-weight: 800; }
+  .prompt .k { color: #1D1712; font-weight: 700; }
+
+  .foot { margin-top: 20px; display: flex; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px dashed #DCCFBD; }
+  .tip { font-size: 21px; color: #5C5044; line-height: 1.45; flex: 1; }
+  .tip b { color: #D9481F; font-weight: 900; }
+  .sig { flex: none; display: flex; align-items: center; gap: 10px; background: #1D1712; color: #FFF3E6; font-size: 21px; font-weight: 800; letter-spacing: 2px; padding: 12px 20px; border-radius: 999px; }
+  .sig i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; background: #E8532A; color: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; letter-spacing: 2px; padding: 8px 18px; border-radius: 999px; }
+
+  /* ============ 版本 A：深色·重点分析过程 ============ */
+  .heroA {
+    display: flex; background:
+      radial-gradient(560px 420px at 96% 108%, rgba(232,83,42,.42), transparent 62%),
+      #1D1712;
+  }
+  .heroA .pic { width: 430px; flex: none; position: relative; }
+  .heroA .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .heroA .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, #1D1712); }
+  .heroA .txt { flex: 1; padding: 34px 38px 32px 26px; display: flex; flex-direction: column; position: relative; z-index: 1; }
+  .heroA .chip { align-self: flex-start; background: #E8532A; color: #fff; }
+  .heroA h2 { margin-top: 16px; color: #FFF6EC; font-size: 32px; font-weight: 900; letter-spacing: .5px; }
+  .heroA h2 b { color: #FFB27A; }
+  .stepA { display: flex; gap: 14px; margin-top: 15px; align-items: flex-start; }
+  .stepA .no { flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(232,83,42,.18); border: 1px solid rgba(255,178,122,.4); color: #FFB27A; font-weight: 900; font-size: 19px; display: flex; align-items: center; justify-content: center; }
+  .stepA h4 { color: #FFF6EC; font-size: 25px; font-weight: 800; line-height: 1.25; }
+  .stepA p { margin-top: 3px; color: #C9B8A8; font-size: 19px; line-height: 1.4; }
+  .stepA p b { color: #FFD2AC; font-weight: 700; }
+  .conclA {
+    margin-top: auto; background: rgba(232,83,42,.14); border-left: 5px solid #E8532A; border-radius: 0 14px 14px 0;
+    padding: 14px 18px; color: #FFE3CE; font-size: 22px; line-height: 1.5; font-weight: 700;
+  }
+  .conclA b { color: #FFB27A; font-weight: 900; }
+
+  /* ============ 版本 B：满幅图·金句结论 ============ */
+  .heroB { position: relative; background: #EFC39B; }
+  .heroB img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .heroB .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,12,6,.06) 0%, rgba(22,12,6,.28) 40%, rgba(20,10,4,.86) 72%, rgba(16,8,3,.95) 100%); }
+  .heroB .inner { position: absolute; inset: 0; padding: 34px 40px 36px; display: flex; flex-direction: column; }
+  .heroB .chip { align-self: flex-start; background: #FFF6EC; color: #1D1712; }
+  .heroB .quote { margin-top: auto; color: #FFF8F1; font-size: 60px; line-height: 1.28; font-weight: 900; letter-spacing: 1px; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+  .heroB .quote b { color: #FFAE6E; }
+  .heroB .sub { margin-top: 18px; color: #F1DDC9; font-size: 24px; line-height: 1.55; }
+  .heroB .meta { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .heroB .meta span { font-size: 19px; font-weight: 700; color: #FFE9D4; letter-spacing: 1px; border: 1px solid rgba(255,225,200,.42); background: rgba(30,15,6,.35); border-radius: 999px; padding: 7px 15px; }
+
+  /* ============ 版本 C：浅色·论证链信息图 ============ */
+  .heroC { background: #fff; border: 1px solid #EADFD0; padding: 32px 34px 30px; display: flex; flex-direction: column; }
+  .heroC .top { display: flex; align-items: center; gap: 16px; }
+  .heroC .chip { background: #1D1712; color: #FFF3E6; flex: none; }
+  .heroC .top h2 { font-size: 27px; font-weight: 900; letter-spacing: .3px; flex: 1; }
+  .heroC .top h2 b { color: #D9481F; }
+  .heroC .thumb { width: 112px; height: 112px; border-radius: 22px; object-fit: cover; flex: none; box-shadow: 0 8px 18px -10px rgba(120,60,20,.45); }
+  .chain { margin: 26px 0 24px; display: flex; gap: 22px; position: relative; flex: 1; }
+  .cell { flex: 1; position: relative; background: #FDF6EF; border: 1px solid #F1E1CE; border-radius: 20px; padding: 20px 18px; min-height: 300px; display: flex; flex-direction: column; }
+  .cell:not(:last-child)::after { content: "›"; position: absolute; right: -19px; top: 50%; transform: translateY(-50%); font-size: 34px; font-weight: 900; color: #E8532A; z-index: 3; }
+  .cell .no { font-size: 20px; font-weight: 900; color: #E8532A; letter-spacing: 1px; }
+  .cell h4 { margin-top: 12px; font-size: 26px; font-weight: 900; line-height: 1.25; }
+  .cell p { margin-top: 12px; font-size: 20px; line-height: 1.5; color: #5C5044; }
+  .cell .src { margin-top: auto; font-size: 16.5px; color: #A2947F; letter-spacing: .2px; }
+  .cell.hot { background: #1D1712; border-color: #1D1712; }
+  .cell.hot h4 { color: #FFF6EC; }
+  .cell.hot p { color: #D8C7B6; }
+  .cell.hot .src { color: #B79C84; }
+  .cell.hot .no { color: #FFB27A; }
+  .heroC .result { margin-top: 0; display: flex; align-items: center; gap: 16px; background: #FDECE3; border-radius: 18px; padding: 18px 22px; }
+  .heroC .result b { font-size: 28px; font-weight: 900; color: #D9481F; white-space: nowrap; letter-spacing: .5px; }
+  .heroC .result span { font-size: 20px; color: #6B4A36; line-height: 1.45; }
+</style>
+</head>
+<body>
+
+<!-- ============ A：上=重点分析过程（深色） ============ -->
+<div class="page" id="vA">
+  <div class="kicker"><span class="dot"></span>职场提示词专家<span class="num">/ 提示词实战 02</span><span class="sp"></span><span style="font-weight:600;color:#A2947F;font-size:19px;letter-spacing:1px">真实操作 · 非演示</span></div>
+  <h1>1 段提示词<br>让 AI 每天带我<em>跨出认知边界</em></h1>
+
+  <div class="hero heroA">
+    <div class="pic"><img src="hero_edu.png" alt="信号与筛选"></div>
+    <div class="txt">
+      <div class="chip">效 果 · 重点分析过程</div>
+      <h2>学历为什么能当筛子用？</h2>
+      <div class="stepA"><span class="no">01</span><div><h4>雇主看不见「能力」</h4><p>能力是私有信息 → <b>柠檬市场</b>（Akerlof 1970）</p></div></div>
+      <div class="stepA"><span class="no">02</span><div><h4>只能看见「学历」= 信号</h4><p>关键不在学到什么，而在<b>低能力者拿不到的成本</b>（Spence 1973）</p></div></div>
+      <div class="stepA"><span class="no">03</span><div><h4>用群体均值猜个体</h4><p>= <b>统计性歧视</b>：误伤 + 自我实现（Phelps 1972）</p></div></div>
+      <div class="conclA">结论：<b>学历是信号，不是能力本身</b><br>筛选成本↓、误判代价↑时 → 从「门槛」降为「信号之一」</div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="p-head"><span class="bar"></span>提示词原文<small>一字未改 · 直接复制</small></div>
+    <div class="prompt">请基于你对我的了解，结合维果茨基的<span>「最近发展区」</span>理论，每天为我写一篇<span>拓展我认知边界</span>的文章。主动探索那些我尚未掌握、但经过适当引导和独立思考就能理解的知识，<span>动态调整学习难度</span>，通过<span>案例、反问和跨学科联想</span>，引导我深入思考，真正理解和内化知识，不断拓展我的认知边界。请为文章中的关键知识和观点附上<span>真实、可核实的参考来源及链接</span>。并参考以往的学习记录，<span>避免重复</span>推荐已经分享过的内容。最后，提出<span>三个具体、可回答且非开放性的问题</span>，检验我是否真正理解了所学知识的核心原理。</div>
+  </div>
+
+  <div class="foot"><div class="tip"><b>提示词心法：</b>不是要一堆答案，而是给 AI 一套「怎么教」的规则。</div><div class="sig"><i>P</i>职场提示词专家</div></div>
+</div>
+
+<!-- ============ B：上=满幅插画 + 核心结论 ============ -->
+<div class="page" id="vB">
+  <div class="kicker"><span class="dot"></span>职场提示词专家<span class="num">/ 提示词实战 02</span><span class="sp"></span><span style="font-weight:600;color:#A2947F;font-size:19px;letter-spacing:1px">真实操作 · 非演示</span></div>
+  <h1>1 段提示词<br>让 AI 每天带我<em>跨出认知边界</em></h1>
+
+  <div class="hero heroB">
+    <img src="hero_edu.png" alt="信号与筛选">
+    <div class="veil"></div>
+    <div class="inner">
+      <div class="chip">效 果 · 核心结论</div>
+      <div class="quote">学历是能力的<b>信号</b>，<br>不是能力本身。</div>
+      <div class="sub">当筛选成本下降、误判代价上升：把学历从「门槛」降为「信号之一」。</div>
+      <div class="meta"><span>约 1300 字</span><span>6 个原始文献</span><span>3 道检验题</span><span>Spence 1973 · Phelps 1972</span></div>
+    </div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="p-head"><span class="bar"></span>提示词原文<small>一字未改 · 直接复制</small></div>
+    <div class="prompt">请基于你对我的了解，结合维果茨基的<span>「最近发展区」</span>理论，每天为我写一篇<span>拓展我认知边界</span>的文章。主动探索那些我尚未掌握、但经过适当引导和独立思考就能理解的知识，<span>动态调整学习难度</span>，通过<span>案例、反问和跨学科联想</span>，引导我深入思考，真正理解和内化知识，不断拓展我的认知边界。请为文章中的关键知识和观点附上<span>真实、可核实的参考来源及链接</span>。并参考以往的学习记录，<span>避免重复</span>推荐已经分享过的内容。最后，提出<span>三个具体、可回答且非开放性的问题</span>，检验我是否真正理解了所学知识的核心原理。</div>
+  </div>
+
+  <div class="foot"><div class="tip"><b>提示词心法：</b>不是要一堆答案，而是给 AI 一套「怎么教」的规则。</div><div class="sig"><i>P</i>职场提示词专家</div></div>
+</div>
+
+<!-- ============ C：上=论证链信息图（浅色） ============ -->
+<div class="page" id="vC">
+  <div class="kicker"><span class="dot"></span>职场提示词专家<span class="num">/ 提示词实战 02</span><span class="sp"></span><span style="font-weight:600;color:#A2947F;font-size:19px;letter-spacing:1px">真实操作 · 非演示</span></div>
+  <h1>1 段提示词<br>让 AI 每天带我<em>跨出认知边界</em></h1>
+
+  <div class="hero heroC">
+    <div class="top">
+      <div class="chip">效 果 · 一条论证链</div>
+      <h2>从「看不见能力」到<b>「不敢全信学历」</b></h2>
+      <img class="thumb" src="hero_edu.png" alt="信号与筛选">
+    </div>
+    <div class="chain">
+      <div class="cell">
+        <div class="no">01</div>
+        <h4>信息不对称</h4>
+        <p>能力是求职者的私有信息，简历上看不见。</p>
+        <div class="src">柠檬市场 · Akerlof 1970</div>
+      </div>
+      <div class="cell">
+        <div class="no">02</div>
+        <h4>学历＝信号</h4>
+        <p>能当信号，是因为低能力者拿不到它的成本更高。</p>
+        <div class="src">Spence 1973 · Arrow 1973</div>
+      </div>
+      <div class="cell">
+        <div class="no">03</div>
+        <h4>统计性歧视</h4>
+        <p>个体看不见，就拿群体均值来猜：误伤 + 自我实现。</p>
+        <div class="src">Phelps 1972</div>
+      </div>
+      <div class="cell hot">
+        <div class="no">04</div>
+        <h4>反转</h4>
+        <p>筛选成本↓、误判代价↑ → 学历从门槛降为信号之一。</p>
+        <div class="src">Weiss 1995</div>
+      </div>
+    </div>
+    <div class="result"><b>筛的是概率，不是人。</b><span>定岗定编 → 把学历从「硬门槛」改成「加分项」，并写清它替代不了什么。</span></div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="p-head"><span class="bar"></span>提示词原文<small>一字未改 · 直接复制</small></div>
+    <div class="prompt">请基于你对我的了解，结合维果茨基的<span>「最近发展区」</span>理论，每天为我写一篇<span>拓展我认知边界</span>的文章。主动探索那些我尚未掌握、但经过适当引导和独立思考就能理解的知识，<span>动态调整学习难度</span>，通过<span>案例、反问和跨学科联想</span>，引导我深入思考，真正理解和内化知识，不断拓展我的认知边界。请为文章中的关键知识和观点附上<span>真实、可核实的参考来源及链接</span>。并参考以往的学习记录，<span>避免重复</span>推荐已经分享过的内容。最后，提出<span>三个具体、可回答且非开放性的问题</span>，检验我是否真正理解了所学知识的核心原理。</div>
+  </div>
+
+  <div class="foot"><div class="tip"><b>提示词心法：</b>不是要一堆答案，而是给 AI 一套「怎么教」的规则。</div><div class="sig"><i>P</i>职场提示词专家</div></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+# 依赖与工具产物
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Playwright CLI 会话缓存
+.playwright-cli/
+
+# 本地临时文件
+_p*.html
+_t*.json
+Thumbs.db
+Desktop.ini
+.DS_Store
