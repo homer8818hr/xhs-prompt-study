@@ -55,7 +55,8 @@ python build.py --check-posts
 │     ├─ README.md                    ← 帖子索引与复盘表
 │     ├─ TOPIC_POOL.md / TOPIC_PROMPTS.md ← 选题候选池（公众号 + GitHub 来源）
 │     ├─ P03_打破认知盲区/             ← content.json + 封面_T02.png + 笔记文案.md
-│     └─ P04_面试反馈总结/             ← content.json + 封面_T10.png + 笔记文案.md
+│     ├─ P04_面试反馈总结/             ← content.json + 封面_T10.png + 笔记文案.md
+│     └─ P05_AI版本管家/               ← content.json + 封面_T07.png + 笔记文案.md
 ├─ fonts/                             ← 本地字体（Noto Serif SC / Noto Sans SC，woff2）
 ├─ variants23/                        ← 定稿前 23 版实验稿（T01–T10 的母版，历史留存）
 ├─ 三分栏_*.png / 二分栏*.png          ← 早期版式探索
