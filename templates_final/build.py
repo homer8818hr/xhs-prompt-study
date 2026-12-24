@@ -96,6 +96,16 @@ STYLES = [
     ("T08", "大圆弧黑盘", "奶油 + 炭黑大圆弧，黄胶囊标题压弧线", "高对比、数据感强"),
     ("T09", "齿孔邮票页", "天空蓝 + 明黄，锯齿撕页 + 虚线邮票印记", "清爽、有收藏感"),
     ("T10", "粗描边对话泡", "粉底 + 薄荷绿，黑边硬阴影气泡（新粗野）", "最潮、最像小红书原生帖"),
+    ("T11", "半圆拱门", "奶油 + 墨绿，下区大半圆拱门升起，黄胶囊压顶", "端庄又有设计感，系列高级款"),
+    ("T12", "票根缺口", "米白 + 珊瑚，两侧半圆打孔 + 虚线撕票线", "收藏感强，适合清单/干货型"),
+    ("T13", "正弦波浪", "奶油 + 天空蓝，连续正弦波分隔上下区", "清爽律动，比云朵更利落"),
+    ("T14", "折角书页", "米黄 + 橙，纸张右下角折角翻页露底", "书卷气，适合知识/方法论"),
+    ("T15", "阶梯叠卡", "奶白 + 炭黑，三张卡片错位阶梯叠放", "层次分明、数据感强"),
+    ("T16", "拍立得相框", "奶油 + 薄荷绿，拍立得宽下白边 + 胶带固定", "相册感、最像随手拍分享"),
+    ("T17", "圆齿徽章", "米白 + 橙，齿孔大圆章压在交界 + 圆形编号", "勋章感、强调权威出处"),
+    ("T18", "山形屋顶", "奶油 + 墨绿，下区三角山脊顶边", "稳重有力量、观点型封面"),
+    ("T19", "斜贴胶带", "浅蓝格 + 明黄，双宽胶带斜向拼接上下区", "手账拼贴感、俏皮不闹"),
+    ("T20", "云朵对话泡", "粉白 + 薄荷绿，柔和圆角对话泡带尾巴", "柔和原生感、亲和力强"),
 ]
 
 FONTS = """
@@ -237,7 +247,8 @@ css["T02"] = """
 #t02 mark{color:#A83A12;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(232,96,44,.24) 62%);padding:0 4px}
 #t02 .q{margin-top:24px;font-family:'NSerif';font-weight:500;font-size:28px;line-height:1.76;color:#2E271E;text-align:justify}
 #t02 .hl{font-weight:700;color:#C2451B;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(232,96,44,.22) 62%)}
-#t02 .bot{position:absolute;left:0;top:0;width:1080px;height:1440px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 64px 44px}
+#t02 .bot{position:absolute;left:0;top:0;width:1080px;height:1440px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 64px 66px}
+#t02 .foot{position:absolute;left:64px;bottom:16px;font-size:16px;letter-spacing:.14em;color:#5E7D71}
 #t02 .bh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 #t02 .bh h2{font-family:'NSerif';font-weight:700;font-size:36px;color:#17332A;letter-spacing:.03em}
 #t02 .bh .bt{font-size:18px;letter-spacing:.22em;color:#6C8C80}
@@ -282,6 +293,7 @@ css["T03"] = """
 #t03 .side b{display:block;font-family:'NSerif';font-weight:700;font-size:26px;line-height:1.5;color:#245043}
 #t03 .side span{display:block;margin-top:14px;font-size:19px;letter-spacing:.1em;color:#8C7F6E}
 #t03 .doodle{position:absolute;left:66px;top:1034px}
+#t03 .foot{position:absolute;left:64px;bottom:16px;font-size:16px;letter-spacing:.14em;color:#8C7F6E}
 """
 
 # ---------- T04 撕纸荧光笔 ----------
@@ -539,9 +551,375 @@ css["T10"] = """
 #t10 .foot{position:absolute;left:70px;bottom:12px;font-size:16px;letter-spacing:.14em;color:#9C8490;z-index:5}
 """
 
+# ---------- T11 半圆拱门 ----------
+css["T11"] = """
+#t11{background:#FFF6E9;color:#221C14}
+#t11 .top{position:absolute;left:0;top:0;width:1080px;height:790px;background:#FFFCF5;padding:48px 64px 0;clip-path:polygon(0 0,1080px 0,1080px 100%,0 100%);z-index:2}
+#t11 .kick{color:#C2521F}
+#t11 .by{float:right;color:#9C8E7B}
+#t11 .qlabel{display:inline-block;margin-left:12px;background:#1F4E68;color:#FFD23F;font-weight:700;font-size:19px;padding:4px 14px;border-radius:999px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t11 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#221C14}
+#t11 h1 em{color:#E5482B}
+#t11 mark{background:linear-gradient(180deg,transparent 12%,#FFD23F 12%,#FFD23F 90%,transparent 90%);padding:0 8px}
+#t11 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:27px;line-height:1.76;color:#2E271E;text-align:justify}
+#t11 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFD23F 56%);padding:0 2px}
+#t11 .arch{position:absolute;left:-110px;top:790px;width:1300px;height:700px;background:#1F4E68;border-radius:50% 50% 0 0 / 55% 55% 0 0;box-shadow:0 -10px 32px rgba(31,78,104,.18)}
+#t11 .bh{position:absolute;left:50%;transform:translateX(-50%) rotate(-1.4deg);top:806px;background:#FFD23F;color:#1F4E68;padding:11px 36px;border-radius:999px;font-family:'NSerif';font-weight:700;font-size:33px;white-space:nowrap;box-shadow:0 7px 0 rgba(0,0,0,.24);z-index:4;display:flex;align-items:center;gap:12px}
+#t11 .bh span{background:#1F4E68;color:#FFD23F;font-family:'NSans';font-weight:700;font-size:18px;padding:5px 15px;border-radius:999px;letter-spacing:.08em}
+#t11 .bh b{color:#E5482B;font-size:40px}
+#t11 .inner{position:absolute;left:0;top:900px;width:1080px;padding:0 76px;z-index:4;color:#FFF6E6}
+#t11 .row{display:flex;align-items:baseline;padding:9px 0;border-bottom:1.5px dashed rgba(255,246,230,.26)}
+#t11 .row:nth-last-of-type(1){border-bottom:none}
+#t11 .no{width:50px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFD23F;flex:none}
+#t11 .label{width:150px;font-family:'NSerif';font-weight:700;font-size:27px;color:#FFF8EC;flex:none;line-height:1.35}
+#t11 .desc{font-size:21.5px;line-height:1.45;color:rgba(255,246,230,.86)}
+#t11 .desc b{color:#FFD23F;font-weight:700}
+#t11 .stats{display:flex;margin-top:10px;padding-top:12px;border-top:1.5px solid rgba(255,246,230,.22)}
+#t11 .st{flex:1;display:flex;flex-direction:column}
+#t11 .num{font-family:'NSerif';font-weight:700;font-size:30px;color:#FFD23F;line-height:1.25}
+#t11 .num small{font-size:17px;margin-left:2px}
+#t11 .cap{font-size:16px;color:rgba(255,246,230,.62);margin-top:2px}
+#t11 .sticker{position:absolute;right:54px;top:96px;background:#FF5A36;color:#FFF6EC;font-weight:700;font-size:20px;padding:9px 22px;border-radius:999px;transform:rotate(5deg);box-shadow:0 5px 0 rgba(90,30,10,.16);letter-spacing:.04em;z-index:5}
+#t11 .foot{position:absolute;left:76px;bottom:20px;font-size:16px;letter-spacing:.14em;color:rgba(255,246,230,.52);z-index:4}
+#t11 .arrow{position:absolute;inset:0;z-index:3}
+#t11 .sp1{left:28px;top:740px;width:38px;height:38px;transform:rotate(-10deg);z-index:5}
+#t11 .sp2{left:1004px;top:906px;width:28px;height:28px;transform:rotate(14deg);z-index:5}
+"""
+
+# ---------- T12 票根缺口 ----------
+css["T12"] = """
+#t12{background:#FBF7EC;color:#241C12}
+#t12 .top{position:absolute;left:0;top:0;width:1080px;height:860px;background:#FFFDF7;padding:48px 64px 0}
+#t12 .kick{color:#C2521F}
+#t12 .by{float:right;color:#A2957F}
+#t12 .qlabel{display:inline-block;margin-left:12px;background:#241C12;color:#FFDF5E;font-weight:700;font-size:19px;padding:4px 14px;border-radius:8px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t12 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#241C12}
+#t12 h1 em{color:#E5482B}
+#t12 mark{background:linear-gradient(180deg,transparent 12%,#FFDF5E 12%,#FFDF5E 90%,transparent 90%);padding:0 8px}
+#t12 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:27px;line-height:1.76;color:#2E271E;text-align:justify}
+#t12 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFDF5E 56%);padding:0 2px}
+#t12 .perf{position:absolute;left:0;top:852px;width:1080px;border-top:3px dashed rgba(196,90,43,.55);z-index:4}
+#t12 .notch{position:absolute;top:816px;width:76px;height:76px;border-radius:50%;background:#FBF7EC;z-index:6;box-shadow:inset 0 0 0 0 transparent}
+#t12 .nl{left:-38px}
+#t12 .nr{right:-38px}
+#t12 .bot{position:absolute;left:0;top:864px;width:1080px;height:576px;background:#E8552F;padding:34px 64px 0;color:#FFF6EC}
+#t12 .bh{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#t12 .tag{background:#241C12;color:#FFF4D6;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t12 h2{font-family:'NSerif';font-weight:700;font-size:35px;color:#FFF9F0;letter-spacing:.02em}
+#t12 .row{display:flex;align-items:baseline;padding:9px 0;border-bottom:1.5px dashed rgba(255,246,236,.32)}
+#t12 .row:nth-last-of-type(1){border-bottom:none}
+#t12 .no{width:50px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFF4D6;flex:none}
+#t12 .label{width:152px;font-family:'NSerif';font-weight:700;font-size:27px;color:#FFF9F0;flex:none;line-height:1.35}
+#t12 .desc{font-size:21.5px;line-height:1.45;color:rgba(255,246,236,.92)}
+#t12 .desc b{color:#FFF9F0;font-weight:700}
+#t12 .stats{display:flex;margin-top:8px;padding-top:12px;border-top:1.5px solid rgba(255,246,236,.28)}
+#t12 .st{flex:1;display:flex;flex-direction:column}
+#t12 .num{font-family:'NSerif';font-weight:700;font-size:30px;color:#FFF9F0;line-height:1.25}
+#t12 .num small{font-size:17px;margin-left:2px}
+#t12 .cap{font-size:16px;color:rgba(255,246,236,.76);margin-top:2px}
+#t12 .stamp{position:absolute;right:58px;top:92px;border:3px dashed #FF6B4A;color:#E5482B;transform:rotate(7deg);text-align:center;font-weight:700;font-size:19px;line-height:1.3;padding:8px 14px;border-radius:10px;letter-spacing:.04em}
+#t12 .stamp b{display:block;font-family:'NSerif';font-size:34px;line-height:1.1}
+#t12 .foot{position:absolute;left:64px;bottom:16px;font-size:16px;letter-spacing:.14em;color:rgba(255,246,236,.62)}
+#t12 .arrow{position:absolute;inset:0;z-index:5}
+#t12 .sp1{left:24px;top:764px;width:38px;height:38px;transform:rotate(12deg);z-index:5}
+#t12 .sp2{left:1000px;top:900px;width:28px;height:28px;transform:rotate(-8deg);z-index:5}
+"""
+
+# ---------- T13 正弦波浪 ----------
+css["T13"] = """
+#t13{background:#FFF8EE;color:#1B2E42}
+#t13 .top{position:absolute;left:0;top:0;width:1080px;height:860px;background:#FFFDF7;padding:48px 64px 0;z-index:2}
+#t13 .kick{color:#C2521F}
+#t13 .by{float:right;color:#9C8E7B}
+#t13 .qlabel{display:inline-block;margin-left:12px;background:#2E6FA8;color:#FFE9B0;font-weight:700;font-size:19px;padding:4px 14px;border-radius:999px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t13 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#221C14}
+#t13 h1 em{color:#E5482B}
+#t13 mark{background:linear-gradient(180deg,transparent 12%,#FFD23F 12%,#FFD23F 90%,transparent 90%);padding:0 8px}
+#t13 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:27px;line-height:1.76;color:#2E271E;text-align:justify}
+#t13 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFD23F 56%);padding:0 2px}
+#t13 .wave{position:absolute;left:0;top:790px;width:1080px;height:90px;z-index:3}
+#t13 .bot{position:absolute;left:0;top:842px;width:1080px;height:598px;background:#2E6FA8;padding:36px 64px 0;color:#FFF6E6}
+#t13 .bh{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#t13 .tag{background:#FFD23F;color:#1B2E42;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t13 h2{font-family:'NSerif';font-weight:700;font-size:35px;color:#FFF9F0;letter-spacing:.02em}
+#t13 .row{display:flex;align-items:baseline;padding:9px 0;border-bottom:1.5px dashed rgba(255,246,230,.30)}
+#t13 .row:nth-last-of-type(1){border-bottom:none}
+#t13 .no{width:50px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFD23F;flex:none}
+#t13 .label{width:152px;font-family:'NSerif';font-weight:700;font-size:27px;color:#FFF9F0;flex:none;line-height:1.35}
+#t13 .desc{font-size:21.5px;line-height:1.45;color:rgba(255,246,230,.92)}
+#t13 .desc b{color:#FFD23F;font-weight:700}
+#t13 .stats{display:flex;margin-top:10px;padding-top:12px;border-top:1.5px solid rgba(255,246,230,.26)}
+#t13 .st{flex:1;display:flex;flex-direction:column}
+#t13 .num{font-family:'NSerif';font-weight:700;font-size:30px;color:#FFD23F;line-height:1.25}
+#t13 .num small{font-size:17px;margin-left:2px}
+#t13 .cap{font-size:16px;color:rgba(255,246,230,.72);margin-top:2px}
+#t13 .pill{position:absolute;right:52px;top:92px;background:#FF5A36;color:#FFF6EC;font-weight:700;font-size:20px;padding:9px 22px;border-radius:999px;transform:rotate(5deg);box-shadow:0 5px 0 rgba(90,30,10,.16);z-index:5}
+#t13 .foot{position:absolute;left:64px;bottom:18px;font-size:16px;letter-spacing:.14em;color:rgba(255,246,230,.60)}
+#t13 .arrow{position:absolute;inset:0;z-index:5}
+#t13 .sp1{left:26px;top:744px;width:38px;height:38px;transform:rotate(-10deg);z-index:5}
+#t13 .sp2{left:1000px;top:880px;width:28px;height:28px;transform:rotate(14deg);z-index:5}
+"""
+
+# ---------- T14 折角书页 ----------
+css["T14"] = """
+#t14{background:#FFF3DE;color:#2A2118}
+#t14 .paper{position:absolute;left:40px;top:40px;width:1000px;height:810px;background:#FFFDF7;transform:rotate(-.8deg);box-shadow:0 20px 34px rgba(130,95,45,.18);padding:48px 60px 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 96px),calc(100% - 96px) 100%,0 100%)}
+#t14 .fold{position:absolute;right:40px;top:40px;width:96px;height:96px;background:#E5602F;clip-path:polygon(100% 0,100% 100%,0 100%);transform:rotate(-.8deg);box-shadow:-6px 6px 14px rgba(130,60,20,.20);z-index:3}
+#t14 .kick{color:#C2521F}
+#t14 .by{float:right;color:#A2957F;margin-right:112px}
+#t14 .qlabel{display:inline-block;margin-left:12px;background:#241C12;color:#FFDF5E;font-weight:700;font-size:19px;padding:4px 14px;border-radius:8px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t14 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#241C12}
+#t14 h1 em{color:#E5482B}
+#t14 mark{background:linear-gradient(180deg,transparent 12%,#FFDF5E 12%,#FFDF5E 90%,transparent 90%);padding:0 8px}
+#t14 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:27px;line-height:1.76;color:#2E271E;text-align:justify}
+#t14 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFDF5E 56%);padding:0 2px}
+#t14 .bot{position:absolute;left:60px;top:868px;width:960px;height:512px;background:#2C6E6B;border-radius:30px 100px 30px 30px;box-shadow:0 20px 34px rgba(30,90,80,.24);padding:34px 52px 0;color:#FFF6EC}
+#t14 .bh{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#t14 .tag{background:#241C12;color:#FFDF5E;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t14 h2{font-family:'NSerif';font-weight:700;font-size:34px;color:#FFF9F0;letter-spacing:.02em}
+#t14 .row{display:flex;align-items:baseline;padding:9px 0;border-bottom:1.5px dashed rgba(255,246,236,.30)}
+#t14 .row:nth-last-of-type(1){border-bottom:none}
+#t14 .no{width:50px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFD23F;flex:none}
+#t14 .label{width:150px;font-family:'NSerif';font-weight:700;font-size:27px;color:#FFF9F0;flex:none;line-height:1.35}
+#t14 .desc{font-size:21px;line-height:1.45;color:rgba(255,246,236,.92)}
+#t14 .desc b{color:#FFD23F;font-weight:700}
+#t14 .stats{display:flex;margin-top:8px;padding-top:12px;border-top:1.5px solid rgba(255,246,236,.28)}
+#t14 .st{flex:1;display:flex;flex-direction:column}
+#t14 .num{font-family:'NSerif';font-weight:700;font-size:29px;color:#FFD23F;line-height:1.25}
+#t14 .num small{font-size:17px;margin-left:2px}
+#t14 .cap{font-size:16px;color:rgba(255,246,236,.76);margin-top:2px}
+#t14 .pill{position:absolute;right:96px;top:14px;background:#17544A;color:#FFE9B0;font-weight:700;font-size:20px;padding:9px 22px;border-radius:999px;transform:rotate(4deg);box-shadow:0 5px 0 rgba(10,40,30,.18);z-index:5}
+#t14 .foot{position:absolute;left:64px;bottom:16px;font-size:16px;letter-spacing:.14em;color:#A08D6E}
+#t14 .arrow{position:absolute;inset:0;z-index:5}
+#t14 .sp1{left:24px;top:796px;width:38px;height:38px;transform:rotate(12deg);z-index:5}
+#t14 .sp2{left:988px;top:846px;width:28px;height:28px;transform:rotate(-10deg);z-index:5}
+"""
+
+# ---------- T15 阶梯叠卡 ----------
+css["T15"] = """
+#t15{background:#F4F0E6;color:#23201D}
+#t15 .c3{position:absolute;left:118px;top:96px;width:940px;height:780px;background:#23201D;border-radius:32px;transform:rotate(2.6deg);box-shadow:0 20px 34px rgba(30,25,20,.22)}
+#t15 .c2{position:absolute;left:78px;top:68px;width:940px;height:780px;background:#FFD23F;border-radius:32px;transform:rotate(-1.6deg);box-shadow:0 16px 28px rgba(110,80,20,.18)}
+#t15 .c1{position:absolute;left:40px;top:44px;width:940px;height:780px;background:#FFFDF7;border-radius:32px;transform:rotate(.4deg);box-shadow:0 16px 30px rgba(80,70,50,.16);padding:46px 56px 0}
+#t15 .kick{color:#C2521F}
+#t15 .by{float:right;color:#A2957F}
+#t15 .qlabel{display:inline-block;margin-left:12px;background:#23201D;color:#FFD23F;font-weight:700;font-size:19px;padding:4px 14px;border-radius:8px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t15 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#23201D}
+#t15 h1 em{color:#E5482B}
+#t15 mark{background:linear-gradient(180deg,transparent 12%,#FFDF5E 12%,#FFDF5E 90%,transparent 90%);padding:0 8px}
+#t15 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:26.5px;line-height:1.76;color:#2E271E;text-align:justify}
+#t15 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFDF5E 56%);padding:0 2px}
+#t15 .bot{position:absolute;left:0;top:868px;width:1080px;height:572px;background:#23201D;padding:34px 64px 0;color:#FFF6E6}
+#t15 .bh{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#t15 .tag{background:#FFD23F;color:#23201D;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t15 h2{font-family:'NSerif';font-weight:700;font-size:35px;color:#FFF9F0;letter-spacing:.02em}
+#t15 .row{display:flex;align-items:baseline;padding:9px 0;border-bottom:1.5px dashed rgba(255,246,230,.28)}
+#t15 .row:nth-last-of-type(1){border-bottom:none}
+#t15 .no{width:50px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFD23F;flex:none}
+#t15 .label{width:152px;font-family:'NSerif';font-weight:700;font-size:27px;color:#FFF9F0;flex:none;line-height:1.35}
+#t15 .desc{font-size:21.5px;line-height:1.45;color:rgba(255,246,230,.88)}
+#t15 .desc b{color:#FFD23F;font-weight:700}
+#t15 .stats{display:flex;margin-top:10px;padding-top:12px;border-top:1.5px solid rgba(255,246,230,.24)}
+#t15 .st{flex:1;display:flex;flex-direction:column}
+#t15 .num{font-family:'NSerif';font-weight:700;font-size:30px;color:#FFD23F;line-height:1.25}
+#t15 .num small{font-size:17px;margin-left:2px}
+#t15 .cap{font-size:16px;color:rgba(255,246,230,.62);margin-top:2px}
+#t15 .pill{position:absolute;right:52px;top:-28px;background:#FF5A36;color:#FFF6EC;font-weight:700;font-size:20px;padding:9px 22px;border-radius:999px;transform:rotate(5deg);box-shadow:0 5px 0 rgba(90,30,10,.18);z-index:5}
+#t15 .foot{position:absolute;left:64px;bottom:18px;font-size:16px;letter-spacing:.14em;color:rgba(255,246,230,.52)}
+#t15 .arrow{position:absolute;inset:0;z-index:5}
+#t15 .sp1{left:20px;top:800px;width:38px;height:38px;transform:rotate(-10deg);z-index:5}
+#t15 .sp2{left:1000px;top:888px;width:28px;height:28px;transform:rotate(14deg);z-index:5}
+"""
+
+# ---------- T16 拍立得相框 ----------
+css["T16"] = """
+#t16{background:#F3EFE4;color:#221C14}
+#t16 .dots{position:absolute;inset:0;background-image:radial-gradient(#DCD5C4 2.2px,transparent 2.8px);background-size:32px 32px;opacity:.8}
+#t16 .photo{position:absolute;left:110px;top:48px;width:860px;height:830px;background:#FFFDF8;transform:rotate(-1.5deg);box-shadow:0 22px 40px rgba(80,70,50,.22);padding:44px 52px 0}
+#t16 .tape{position:absolute;left:412px;top:22px;width:256px;height:56px;background:rgba(255,150,185,.85);transform:rotate(2.4deg);box-shadow:0 3px 6px rgba(0,0,0,.10);z-index:6}
+#t16 .kick{color:#C2521F}
+#t16 .by{float:right;color:#A2957F}
+#t16 .qlabel{display:inline-block;margin-left:12px;background:#1E7A66;color:#FFE9B0;font-weight:700;font-size:19px;padding:4px 14px;border-radius:999px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t16 h1{font-family:'NSerif';font-weight:700;font-size:58px;line-height:1.34;margin-top:24px;color:#221C14}
+#t16 h1 em{color:#E5482B}
+#t16 mark{background:linear-gradient(180deg,transparent 12%,#FFD23F 12%,#FFD23F 90%,transparent 90%);padding:0 8px}
+#t16 .q{margin-top:20px;font-family:'NSerif';font-weight:500;font-size:26.5px;line-height:1.74;color:#2E271E;text-align:justify}
+#t16 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFD23F 56%);padding:0 2px}
+#t16 .hand{position:absolute;left:52px;bottom:26px;font-family:'NSerif';font-weight:700;font-size:22px;color:#C2521F;letter-spacing:.06em}
+#t16 .bot{position:absolute;left:64px;top:898px;width:952px;height:482px;background:#1E7A66;border-radius:34px;transform:rotate(.6deg);box-shadow:0 18px 32px rgba(20,90,75,.24);padding:30px 50px 0;color:#FFF6E6}
+#t16 .bh{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+#t16 .tag{background:#FFD23F;color:#1E4A3E;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t16 h2{font-family:'NSerif';font-weight:700;font-size:33px;color:#FFF9F0;letter-spacing:.02em}
+#t16 .row{display:flex;align-items:baseline;padding:8px 0;border-bottom:1.5px dashed rgba(255,246,230,.28)}
+#t16 .row:nth-last-of-type(1){border-bottom:none}
+#t16 .no{width:48px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFD23F;flex:none}
+#t16 .label{width:148px;font-family:'NSerif';font-weight:700;font-size:26px;color:#FFF9F0;flex:none;line-height:1.35}
+#t16 .desc{font-size:20.5px;line-height:1.42;color:rgba(255,246,230,.90)}
+#t16 .desc b{color:#FFD23F;font-weight:700}
+#t16 .stats{display:flex;margin-top:8px;padding-top:10px;border-top:1.5px solid rgba(255,246,230,.24)}
+#t16 .st{flex:1;display:flex;flex-direction:column}
+#t16 .num{font-family:'NSerif';font-weight:700;font-size:28px;color:#FFD23F;line-height:1.25}
+#t16 .num small{font-size:16px;margin-left:2px}
+#t16 .cap2{font-size:16px;color:rgba(255,246,230,.66);margin-top:2px}
+#t16 .stats .cap{font-size:16px;color:rgba(255,246,230,.66);margin-top:2px}
+#t16 .foot{position:absolute;left:70px;bottom:14px;font-size:16px;letter-spacing:.14em;color:#9C917C}
+#t16 .arrow{position:absolute;inset:0;z-index:5}
+#t16 .sp1{left:868px;top:836px;width:38px;height:38px;transform:rotate(12deg);z-index:5}
+#t16 .sp2{left:36px;top:920px;width:28px;height:28px;transform:rotate(-8deg);z-index:5}
+"""
+
+# ---------- T17 圆齿徽章 ----------
+css["T17"] = """
+#t17{background:#F7EFE6;color:#241C12}
+#t17 .top{position:absolute;left:0;top:0;width:1080px;height:844px;background:#FFFCF5;padding:48px 64px 0}
+#t17 .kick{color:#C2521F}
+#t17 .by{float:right;color:#A2957F}
+#t17 .qlabel{display:inline-block;margin-left:12px;background:#E5602F;color:#FFF6EC;font-weight:700;font-size:19px;padding:4px 14px;border-radius:999px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t17 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#241C12}
+#t17 h1 em{color:#E5482B}
+#t17 mark{background:linear-gradient(180deg,transparent 12%,#FFD23F 12%,#FFD23F 90%,transparent 90%);padding:0 8px}
+#t17 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:27px;line-height:1.76;color:#2E271E;text-align:justify}
+#t17 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFD23F 56%);padding:0 2px}
+#t17 .bot{position:absolute;left:0;top:848px;width:1080px;height:592px;background:#E5602F;color:#FFF6EC}
+#t17 .scallops{position:absolute;left:0;top:790px;width:1080px;height:110px;pointer-events:none;z-index:2}
+#t17 .scallops i{position:absolute;top:0;width:126px;height:126px;border-radius:50%;background:#E5602F}
+#t17 .inner{position:absolute;left:0;top:52px;width:1080px;padding:0 64px;z-index:3}
+#t17 .bh{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#t17 .tag{background:#241C12;color:#FFF4D6;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t17 h2{font-family:'NSerif';font-weight:700;font-size:35px;color:#FFF9F0;letter-spacing:.02em}
+#t17 .row{display:flex;align-items:baseline;padding:9px 0;border-bottom:1.5px dashed rgba(255,246,236,.30)}
+#t17 .row:nth-last-of-type(1){border-bottom:none}
+#t17 .no{width:50px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFF9F0;flex:none}
+#t17 .label{width:152px;font-family:'NSerif';font-weight:700;font-size:27px;color:#FFF9F0;flex:none;line-height:1.35}
+#t17 .desc{font-size:21.5px;line-height:1.45;color:rgba(255,246,236,.92)}
+#t17 .desc b{color:#FFF9F0;font-weight:700}
+#t17 .stats{display:flex;margin-top:10px;padding-top:12px;border-top:1.5px solid rgba(255,246,236,.28)}
+#t17 .st{flex:1;display:flex;flex-direction:column}
+#t17 .num{font-family:'NSerif';font-weight:700;font-size:30px;color:#FFF9F0;line-height:1.25}
+#t17 .num small{font-size:17px;margin-left:2px}
+#t17 .cap{font-size:16px;color:rgba(255,246,236,.76);margin-top:2px}
+#t17 .badge{position:absolute;right:56px;top:770px;width:158px;height:158px;border-radius:50%;background:#FFD23F;color:#241C12;transform:rotate(8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px dashed #241C12;box-shadow:0 10px 0 rgba(90,30,10,.20);z-index:6;text-align:center}
+#t17 .badge b{font-family:'NSerif';font-weight:700;font-size:44px;line-height:1}
+#t17 .badge span{font-size:16px;margin-top:6px;letter-spacing:.05em;font-weight:700}
+#t17 .foot{position:absolute;left:64px;bottom:16px;font-size:16px;letter-spacing:.14em;color:rgba(255,246,236,.62)}
+#t17 .arrow{position:absolute;inset:0;z-index:5}
+#t17 .sp1{left:26px;top:760px;width:38px;height:38px;transform:rotate(-10deg);z-index:5}
+#t17 .sp2{left:1000px;top:920px;width:28px;height:28px;transform:rotate(14deg);z-index:5}
+"""
+
+# ---------- T18 山形屋顶 ----------
+css["T18"] = """
+#t18{background:#FFF6E9;color:#221C14}
+#t18 .top{position:absolute;left:0;top:0;width:1080px;height:806px;background:#FFFCF5;padding:48px 64px 0}
+#t18 .kick{color:#C2521F}
+#t18 .by{float:right;color:#9C8E7B}
+#t18 .qlabel{display:inline-block;margin-left:12px;background:#17544A;color:#FFD23F;font-weight:700;font-size:19px;padding:4px 14px;border-radius:999px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t18 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#221C14}
+#t18 h1 em{color:#E5482B}
+#t18 mark{background:linear-gradient(180deg,transparent 12%,#FFD23F 12%,#FFD23F 90%,transparent 90%);padding:0 8px}
+#t18 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:27px;line-height:1.76;color:#2E271E;text-align:justify}
+#t18 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFD23F 56%);padding:0 2px}
+#t18 .roof{position:absolute;left:0;top:768px;width:1080px;height:96px;background:#17544A;clip-path:polygon(0 100%,0 62%,18% 14%,36% 66%,54% 6%,72% 62%,88% 20%,100% 58%,100% 100%);z-index:3}
+#t18 .ridge{position:absolute;left:0;top:768px;width:1080px;height:96px;z-index:4;pointer-events:none}
+#t18 .bot{position:absolute;left:0;top:846px;width:1080px;height:594px;background:#17544A;padding:30px 64px 0;color:#FFF6E6}
+#t18 .bh{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+#t18 .tag{background:#FFD23F;color:#17544A;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t18 h2{font-family:'NSerif';font-weight:700;font-size:35px;color:#FFF9F0;letter-spacing:.02em}
+#t18 .row{display:flex;align-items:baseline;padding:9px 0;border-bottom:1.5px dashed rgba(255,246,230,.28)}
+#t18 .row:nth-last-of-type(1){border-bottom:none}
+#t18 .no{width:50px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFD23F;flex:none}
+#t18 .label{width:152px;font-family:'NSerif';font-weight:700;font-size:27px;color:#FFF9F0;flex:none;line-height:1.35}
+#t18 .desc{font-size:21.5px;line-height:1.45;color:rgba(255,246,230,.88)}
+#t18 .desc b{color:#FFD23F;font-weight:700}
+#t18 .stats{display:flex;margin-top:10px;padding-top:12px;border-top:1.5px solid rgba(255,246,230,.24)}
+#t18 .st{flex:1;display:flex;flex-direction:column}
+#t18 .num{font-family:'NSerif';font-weight:700;font-size:30px;color:#FFD23F;line-height:1.25}
+#t18 .num small{font-size:17px;margin-left:2px}
+#t18 .cap{font-size:16px;color:rgba(255,246,230,.64);margin-top:2px}
+#t18 .pill{position:absolute;right:52px;top:92px;background:#FF5A36;color:#FFF6EC;font-weight:700;font-size:20px;padding:9px 22px;border-radius:999px;transform:rotate(5deg);box-shadow:0 5px 0 rgba(90,30,10,.16);z-index:5}
+#t18 .foot{position:absolute;left:64px;bottom:18px;font-size:16px;letter-spacing:.14em;color:rgba(255,246,230,.54)}
+#t18 .arrow{position:absolute;inset:0;z-index:5}
+#t18 .sp1{left:26px;top:720px;width:38px;height:38px;transform:rotate(-10deg);z-index:5}
+#t18 .sp2{left:1000px;top:880px;width:28px;height:28px;transform:rotate(14deg);z-index:5}
+"""
+
+# ---------- T19 斜贴胶带 ----------
+css["T19"] = """
+#t19{background:#E7EEFF;color:#2A2410}
+#t19 .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,220,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,220,.14) 1px,transparent 1px);background-size:36px 36px}
+#t19 .top{position:absolute;left:0;top:0;width:1080px;height:840px;background:#FFFEFA;padding:48px 64px 0;transform:rotate(-.6deg);box-shadow:0 16px 30px rgba(70,90,150,.16)}
+#t19 .kick{color:#C2521F}
+#t19 .by{float:right;color:#A79E8C}
+#t19 .qlabel{display:inline-block;margin-left:12px;background:#241C12;color:#FFDF5E;font-weight:700;font-size:19px;padding:4px 14px;border-radius:8px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t19 h1{font-family:'NSerif';font-weight:700;font-size:60px;line-height:1.34;margin-top:24px;color:#241C12}
+#t19 h1 em{color:#E5482B}
+#t19 mark{background:linear-gradient(180deg,transparent 12%,#FFDF5E 12%,#FFDF5E 90%,transparent 90%);padding:0 8px}
+#t19 .q{margin-top:22px;font-family:'NSerif';font-weight:500;font-size:27px;line-height:1.76;color:#2E271E;text-align:justify}
+#t19 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFDF5E 56%);padding:0 2px}
+#t19 .tape1{position:absolute;left:-40px;top:784px;width:520px;height:66px;background:rgba(255,216,63,.90);transform:rotate(-4deg);box-shadow:0 4px 8px rgba(110,90,20,.16);z-index:6;clip-path:polygon(0 0,100% 0,98% 100%,2% 100%)}
+#t19 .tape2{position:absolute;right:-30px;top:792px;width:520px;height:66px;background:rgba(110,175,255,.82);transform:rotate(3.5deg);box-shadow:0 4px 8px rgba(50,90,140,.14);z-index:6;clip-path:polygon(0 0,100% 0,98% 100%,2% 100%)}
+#t19 .bot{position:absolute;left:64px;top:884px;width:952px;height:490px;background:#FFD84D;border-radius:28px;transform:rotate(.5deg);box-shadow:0 18px 32px rgba(120,100,20,.22);padding:28px 50px 0;color:#2A2410}
+#t19 .bh{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+#t19 .tag{background:#FF5A36;color:#FFF6E6;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t19 h2{font-family:'NSerif';font-weight:700;font-size:33px;color:#2A2410;letter-spacing:.02em}
+#t19 .row{display:flex;align-items:baseline;padding:8px 0;border-bottom:1.5px dashed rgba(60,44,10,.32)}
+#t19 .row:nth-last-of-type(1){border-bottom:none}
+#t19 .no{width:48px;font-family:'NSerif';font-weight:700;font-size:21px;color:#C2401B;flex:none}
+#t19 .label{width:148px;font-family:'NSerif';font-weight:700;font-size:26px;color:#2A2410;flex:none;line-height:1.35}
+#t19 .desc{font-size:20.5px;line-height:1.42;color:rgba(42,36,16,.88)}
+#t19 .desc b{color:#B23311;font-weight:700}
+#t19 .stats{display:flex;margin-top:8px;padding-top:10px;border-top:1.5px solid rgba(60,44,10,.30)}
+#t19 .st{flex:1;display:flex;flex-direction:column}
+#t19 .num{font-family:'NSerif';font-weight:700;font-size:28px;color:#B23311;line-height:1.25}
+#t19 .num small{font-size:16px;margin-left:2px}
+#t19 .cap{font-size:16px;color:rgba(60,44,10,.68);margin-top:2px}
+#t19 .foot{position:absolute;left:70px;bottom:14px;font-size:16px;letter-spacing:.14em;color:#8C9AB8}
+#t19 .arrow{position:absolute;inset:0;z-index:7}
+#t19 .sp1{left:986px;top:30px;width:38px;height:38px;transform:rotate(12deg);z-index:5}
+#t19 .sp2{left:34px;top:900px;width:28px;height:28px;transform:rotate(-8deg);z-index:5}
+"""
+
+# ---------- T20 云朵对话泡 ----------
+css["T20"] = """
+#t20{background:#FFF6E9;color:#1F1B19}
+#t20 .dots{position:absolute;inset:0;background-image:radial-gradient(#EAD3AE 2.2px,transparent 2.8px);background-size:34px 34px;opacity:.75}
+#t20 .bub1{position:absolute;left:50px;top:52px;width:980px;height:768px;background:#FFFDF7;border:4px solid #1F1B19;border-radius:70px 70px 70px 24px;box-shadow:10px 10px 0 #1F1B19;padding:46px 58px 0;transform:rotate(-.6deg)}
+#t20 .bub1:after{content:"";position:absolute;left:44px;bottom:-34px;width:58px;height:58px;background:#FFFDF7;border-left:4px solid #1F1B19;border-bottom:4px solid #1F1B19;border-radius:0 0 0 24px;transform:rotate(-8deg)}
+#t20 .kick{color:#C2521F}
+#t20 .by{position:absolute;right:64px;top:74px;color:#9C8E7B;z-index:6}
+#t20 .qlabel{display:inline-block;margin-left:12px;background:#1B3B5A;color:#FFD23F;font-weight:700;font-size:19px;padding:4px 14px;border-radius:999px;transform:rotate(-2deg);letter-spacing:.06em;vertical-align:middle}
+#t20 h1{font-family:'NSerif';font-weight:700;font-size:58px;line-height:1.34;margin-top:22px;color:#221C14}
+#t20 h1 em{color:#E5482B}
+#t20 mark{background:linear-gradient(180deg,transparent 12%,#FFD23F 12%,#FFD23F 90%,transparent 90%);padding:0 8px}
+#t20 .q{margin-top:20px;font-family:'NSerif';font-weight:500;font-size:26.5px;line-height:1.74;color:#2E271E;text-align:justify}
+#t20 .q .hl{font-weight:700;color:#1F1A14;background:linear-gradient(180deg,transparent 56%,#FFD23F 56%);padding:0 2px}
+#t20 .pillz{position:absolute;right:44px;top:26px;background:#FF5A36;color:#FFF8EC;font-weight:700;font-size:21px;padding:9px 24px;border-radius:999px;transform:rotate(5deg);box-shadow:0 5px 0 rgba(90,30,10,.16);letter-spacing:.03em;z-index:5}
+#t20 .bub2{position:absolute;left:62px;top:864px;width:956px;height:512px;background:#1B3B5A;border-radius:44px 44px 24px 70px;box-shadow:0 18px 34px rgba(20,44,70,.26);padding:34px 52px 0;transform:rotate(.5deg);color:#FFF6E6}
+#t20 .bh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#t20 .tag{background:#FFD23F;color:#1B3B5A;font-weight:700;font-size:20px;padding:6px 16px;border-radius:999px;transform:rotate(-3deg);letter-spacing:.08em;flex:none}
+#t20 h2{font-family:'NSerif';font-weight:700;font-size:35px;color:#FFF9F0;letter-spacing:.02em;display:flex;align-items:center}
+#t20 .five{display:inline-flex;width:48px;height:48px;border-radius:50%;background:#FFD23F;color:#1B3B5A;align-items:center;justify-content:center;font-family:'NSerif';font-weight:700;font-size:28px;margin:0 8px;transform:rotate(-6deg);flex:none}
+#t20 .mini{background:#FF5A36;color:#FFF6E6;border-radius:999px;padding:5px 15px;font-weight:700;font-size:18px;transform:rotate(-3deg);letter-spacing:.06em;flex:none}
+#t20 .row{display:flex;align-items:baseline;padding:8px 0;border-bottom:1.5px dashed rgba(255,246,230,.28)}
+#t20 .row:nth-last-of-type(1){border-bottom:none}
+#t20 .no{width:48px;font-family:'NSerif';font-weight:700;font-size:21px;color:#FFD23F;flex:none}
+#t20 .label{width:148px;font-family:'NSerif';font-weight:700;font-size:26px;color:#FFF9F0;flex:none;line-height:1.35}
+#t20 .desc{font-size:20.5px;line-height:1.44;color:rgba(255,246,230,.88)}
+#t20 .desc b{color:#FFD23F;font-weight:700}
+#t20 .stats{display:flex;margin-top:8px;padding-top:10px;border-top:1.5px solid rgba(255,246,230,.26)}
+#t20 .st{flex:1;display:flex;flex-direction:column}
+#t20 .num{font-family:'NSerif';font-weight:700;font-size:28px;color:#FFD23F;line-height:1.25}
+#t20 .num small{font-size:16px;margin-left:2px}
+#t20 .cap{font-size:16px;color:rgba(255,246,230,.66);margin-top:2px}
+#t20 .foot{position:absolute;left:70px;bottom:14px;font-size:16px;letter-spacing:.14em;color:#9C8E7B;z-index:5}
+#t20 .arrow{position:absolute;inset:0;z-index:5}
+#t20 .sp1{left:960px;top:812px;width:38px;height:38px;transform:rotate(12deg);z-index:5}
+#t20 .sp2{left:24px;top:960px;width:28px;height:28px;transform:rotate(-10deg);z-index:5}
+"""
+
 
 # ============================================================
-# 各模板渲染（T01-T10）
+# 各模板渲染（T01-T20）
 # ============================================================
 def render(tid, C):
     P = prompt_html(C)
@@ -570,6 +948,7 @@ def render(tid, C):
 <div class="bot"><div class="bh"><h2>{sec_title(C)}</h2><span class="bt">WHAT IT DOES</span></div>
 <div class="rows">{R}</div>
 <div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
 </section>"""
 
     if tid == "T03":
@@ -581,6 +960,7 @@ def render(tid, C):
 <div class="side"><b>{C['side_title']}</b><span>{C['side_note']}</span></div>
 <svg class="doodle" width="200" height="200" viewBox="0 0 280 280" fill="none"><circle cx="130" cy="130" r="92" stroke="#245043" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><path d="M96 150 C 120 108, 160 104, 186 132" stroke="#245043" stroke-width="4" stroke-linecap="round"/><path d="M170 112 L 189 134 L 160 142" stroke="#245043" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="b2"><h2>{sec_title(C)}</h2>{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
 </section>"""
 
     if tid == "T04":
@@ -741,6 +1121,169 @@ def render(tid, C):
 </svg>
 {spark("#FF5A36", "sp1")}
 {spark("#1F1B19", "sp2")}
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T11":
+        return f"""
+<section class="pg" id="t11"><div class="grain"></div>
+<div class="arch"></div>
+<div class="top"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <div class="sticker">{C['tag_alt']}</div>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<div class="bh"><span>{C['section_tag']}</span>{sec_title(C, "b")}</div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M884 710 C 920 742, 922 776, 896 802" stroke="#1F4E68" stroke-width="4.2" stroke-linecap="round"/><path d="M878 784 L 895 804 L 915 784" stroke="#1F4E68" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#FFD23F", "sp2")}
+<div class="inner">{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T12":
+        return f"""
+<section class="pg" id="t12"><div class="grain"></div>
+<div class="top"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <div class="stamp">字数<b>{C['badge_big']}</b>{C['badge_small'].split('·')[-1].strip()}</div>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<div class="perf"></div><div class="notch nl"></div><div class="notch nr"></div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M898 736 C 938 772, 936 820, 902 850" stroke="#241C12" stroke-width="4.2" stroke-linecap="round"/><path d="M884 832 L 900 852 L 922 834" stroke="#241C12" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#FFD84D", "sp2")}
+<div class="bot"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T13":
+        return f"""
+<section class="pg" id="t13"><div class="grain"></div>
+<div class="top"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <div class="pill">{C['tag_alt']}</div>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<svg class="wave" viewBox="0 0 1080 90" preserveAspectRatio="none"><path d="M0 45 Q 135 0 270 45 T 540 45 T 810 45 T 1080 45 L1080 90 L0 90 Z" fill="#2E6FA8"/></svg>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M890 726 C 928 760, 926 808, 892 838" stroke="#2E6FA8" stroke-width="4.2" stroke-linecap="round"/><path d="M876 820 L 892 840 L 914 822" stroke="#2E6FA8" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#FFD23F", "sp2")}
+<div class="bot"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T14":
+        return f"""
+<section class="pg" id="t14"><div class="grain"></div>
+<div class="paper"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<div class="fold"></div>
+<div class="pill">{C['tag_main']}</div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M834 786 C 868 812, 872 844, 846 866" stroke="#E5602F" stroke-width="4.2" stroke-linecap="round"/><path d="M830 850 L 846 868 L 866 850" stroke="#E5602F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#17544A", "sp2")}
+<div class="bot"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T15":
+        return f"""
+<section class="pg" id="t15"><div class="grain"></div>
+<div class="c3"></div><div class="c2"></div>
+<div class="c1"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <div class="pill">{C['tag_alt']}</div>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M896 796 C 930 820, 930 844, 906 862" stroke="#FFD23F" stroke-width="4.6" stroke-linecap="round"/><path d="M890 846 L 906 864 L 926 846" stroke="#FFD23F" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#FFD23F", "sp2")}
+<div class="bot"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T16":
+        return f"""
+<section class="pg" id="t16"><div class="dots"></div>
+<div class="photo"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div>
+  <div class="hand">{C['tag_main']}</div></div>
+<div class="tape"></div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M884 812 C 918 838, 920 866, 894 886" stroke="#1E7A66" stroke-width="4.2" stroke-linecap="round"/><path d="M878 870 L 894 888 L 914 870" stroke="#1E7A66" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#FFD23F", "sp2")}
+<div class="bot"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T17":
+        circles = "".join(f'<i style="left:{i*108-10}px"></i>' for i in range(11))
+        return f"""
+<section class="pg" id="t17"><div class="grain"></div>
+<div class="top"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<div class="scallops">{circles}</div>
+<div class="badge"><b>{C['badge_big']}</b><span>{C['badge_small'].split('·')[-1].strip()}</span></div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M848 736 C 884 766, 886 802, 858 826" stroke="#E5602F" stroke-width="4.2" stroke-linecap="round"/><path d="M842 810 L 858 828 L 878 810" stroke="#E5602F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FFD23F", "sp1")}
+{spark("#FF5A36", "sp2")}
+<div class="bot"><div class="inner"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T18":
+        return f"""
+<section class="pg" id="t18"><div class="grain"></div>
+<div class="top"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <div class="pill">{C['tag_alt']}</div>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<div class="roof"></div>
+<svg class="ridge" viewBox="0 0 1080 96" preserveAspectRatio="none" fill="none"><polyline points="0,59.5 194,13.4 389,63.4 583,5.8 778,59.5 950,19.2 1080,55.7" stroke="#FFD23F" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M890 716 C 926 744, 928 776, 902 800" stroke="#17544A" stroke-width="4.2" stroke-linecap="round"/><path d="M884 784 L 901 802 L 921 784" stroke="#17544A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#FFD23F", "sp2")}
+<div class="bot"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T19":
+        return f"""
+<section class="pg" id="t19"><div class="gridbg"></div>
+<div class="top"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<div class="tape1"></div><div class="tape2"></div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M516 820 C 528 840, 526 856, 512 868" stroke="#3B2E1C" stroke-width="4.2" stroke-linecap="round"/><path d="M504 852 L 510 870 L 528 860" stroke="#3B2E1C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#6FAFFF", "sp2")}
+<div class="bot"><div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2></div>
+{R}<div class="stats">{S}</div></div>
+<div class="foot">{C['foot']}</div>
+</section>"""
+
+    if tid == "T20":
+        return f"""
+<section class="pg" id="t20"><div class="dots"></div>
+<div class="bub1"><span class="kick">{C['kicker']}</span><span class="qlabel">{C['qlabel']}</span><span class="by">{C['byline']}</span>
+  <div class="pillz">{C['tag_main']}</div>
+  <h1>{C['title']}</h1>
+  <div class="q">{P}</div></div>
+<div class="bub2">
+  <div class="bh"><span class="tag">{C['section_tag']}</span><h2>{sec_title(C)}</h2><span class="mini">{C['badge_big']} 字</span></div>
+  {R}
+  <div class="stats">{S}</div>
+</div>
+<svg class="arrow" viewBox="0 0 1080 1440" fill="none"><path d="M292 826 C 330 848, 352 860, 390 856" stroke="#1F1B19" stroke-width="4.6" stroke-linecap="round"/><path d="M368 838 L 392 856 L 366 870" stroke="#1F1B19" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{spark("#FF5A36", "sp1")}
+{spark("#FFD23F", "sp2")}
 <div class="foot">{C['foot']}</div>
 </section>"""
 

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""一键出图：起本地服务 → playwright-cli 逐个截 #t01..#t10 → 拼总览 → 校验尺寸
+"""一键出图：起本地服务 → playwright-cli 逐个截 #t01..#t20 → 拼总览 → 校验尺寸
 
 用法（在 templates_final 目录）:
-    python shot.py                     # 全部 10 款 → final_png/ + 最终10款总览.png
+    python shot.py                     # 全部 20 款 → final_png/ + 最终20款总览.png
     python shot.py --ids T02           # 只截某几款（如换封面）
     python shot.py --html posts/P03_打破认知盲区/build.html --outdir posts/P03_打破认知盲区
     python shot.py --thumbs 240        # 额外出 240px 缩略图到 final_png/_thumbs（封面可读性自检）
@@ -49,7 +49,7 @@ def wait_port(port, timeout=8):
 
 def make_overview(outdir, dst):
     cw, ch, cap, gap, pad, cols = 432, 576, 48, 20, 26, 5
-    rows = 2
+    rows = (len(STYLES) + cols - 1) // cols
     W = cw * cols + gap * (cols - 1) + pad * 2
     H = rows * (ch + cap) + gap * (rows - 1) + pad * 2
     sheet = Image.new("RGB", (W, H), (244, 240, 233))
@@ -74,7 +74,7 @@ def main():
     ap.add_argument("--ids", default="", help="如 T02 或 T02,T07；留空=全部 10 款")
     ap.add_argument("--html", default="templates_final/preview.html", help="相对 xiaohongshu/ 的页面路径")
     ap.add_argument("--outdir", default=os.path.join(HERE, "final_png"))
-    ap.add_argument("--overview", default=os.path.join(HERE, "最终10款总览.png"), help="总览输出（空串=不拼）")
+    ap.add_argument("--overview", default=os.path.join(HERE, "最终20款总览.png"), help="总览输出（空串=不拼）")
     ap.add_argument("--port", type=int, default=0)
     ap.add_argument("--thumbs", type=int, default=0, help="额外生成 N px 宽缩略图（自检封面可读性）")
     a = ap.parse_args()
